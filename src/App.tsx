@@ -7,7 +7,6 @@ import {
   Code2,
   Menu,
   MessageSquare,
-  PanelLeft,
   Plus,
   Search,
   SendHorizontal,
@@ -332,7 +331,6 @@ export default function App() {
           >
             <Menu className="size-4" />
           </Button>
-          <PanelLeft className="hidden size-4 text-muted-foreground md:block" />
           <nav
             className="flex min-w-0 items-center gap-1 text-sm"
             aria-label="Breadcrumb"
@@ -343,7 +341,10 @@ export default function App() {
             <ChevronRight className="hidden size-4 text-muted-foreground sm:block" />
             <span className="truncate font-medium">{active.title}</span>
           </nav>
-          <Badge variant="secondary" className="ml-auto shrink-0 rounded-none">
+          <Badge
+            variant="secondary"
+            className="ml-auto hidden shrink-0 rounded-none sm:inline-flex"
+          >
             demo-model
           </Badge>
         </header>
