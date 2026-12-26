@@ -215,33 +215,39 @@ export default function App() {
     <div className="flex h-full flex-col bg-sidebar text-sidebar-foreground">
       <div className="flex items-center gap-2 px-4 pt-4 pb-3">
         <span className="flex size-8 items-center justify-center rounded-none bg-sidebar-primary text-sidebar-primary-foreground">
-          <Terminal className="size-4" />
+          <Terminal aria-hidden className="size-4" />
         </span>
         <div className="min-w-0">
           <p className="truncate text-sm font-semibold">Pi WebUI</p>
           <p className="text-xs text-muted-foreground">Static demo</p>
         </div>
         <Button
+          type="button"
           variant="ghost"
           size="icon"
           className="ml-auto size-11 rounded-none md:hidden"
           onClick={() => setDrawer(false)}
           aria-label="Close sidebar"
+          title="Close sidebar"
         >
-          <X className="size-4" />
+          <X aria-hidden />
         </Button>
       </div>
       <div className="px-3 pb-3">
         <Button
+          type="button"
           className="h-11 w-full justify-start gap-2 rounded-none"
           onClick={newChat}
         >
-          <Plus className="size-4" /> New chat
+          <Plus aria-hidden data-icon="inline-start" /> New chat
         </Button>
       </div>
       <div className="px-3 pb-3">
         <label className="flex h-11 items-center gap-2 rounded-none border border-sidebar-border bg-sidebar-accent/50 px-3">
-          <Search className="size-4 shrink-0 text-muted-foreground" />
+          <Search
+            aria-hidden
+            className="size-4 shrink-0 text-muted-foreground"
+          />
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
@@ -277,7 +283,10 @@ export default function App() {
                 : "hover:bg-sidebar-accent/60",
             )}
           >
-            <MessageSquare className="size-4 shrink-0 text-muted-foreground" />
+            <MessageSquare
+              aria-hidden
+              className="size-4 shrink-0 text-muted-foreground"
+            />
             <span className="min-w-0 flex-1 truncate">{s.title}</span>
             <span className="shrink-0 text-xs text-muted-foreground">
               {s.time}
@@ -293,7 +302,8 @@ export default function App() {
       </nav>
       <div className="mt-auto border-t border-sidebar-border p-2">
         <button className="flex min-h-11 w-full items-center gap-2 rounded-none px-2 text-left text-sm hover:bg-sidebar-accent/60">
-          <Settings className="size-4 text-muted-foreground" /> Settings
+          <Settings aria-hidden className="size-4 text-muted-foreground" />{" "}
+          Settings
         </button>
         <p className="px-2 pt-1 pb-1 text-xs text-muted-foreground">
           Placeholder data only. No backend is connected.
@@ -323,13 +333,15 @@ export default function App() {
       <main className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-20 flex min-h-14 items-center gap-2 border-b border-border bg-background/95 px-3 backdrop-blur sm:px-4">
           <Button
+            type="button"
             variant="ghost"
             size="icon"
-            className="size-11 rounded-none md:hidden"
+            className="size-11 shrink-0 rounded-none md:hidden"
             onClick={() => setDrawer(true)}
             aria-label="Open sidebar"
+            title="Open sidebar"
           >
-            <Menu className="size-4" />
+            <Menu aria-hidden />
           </Button>
           <nav
             className="flex min-w-0 items-center gap-1 text-sm"
@@ -338,7 +350,10 @@ export default function App() {
             <span className="hidden text-muted-foreground sm:block">
               Sessions
             </span>
-            <ChevronRight className="hidden size-4 text-muted-foreground sm:block" />
+            <ChevronRight
+              aria-hidden
+              className="hidden size-4 text-muted-foreground sm:block"
+            />
             <span className="truncate font-medium">{active.title}</span>
           </nav>
           <Badge
@@ -373,9 +388,9 @@ export default function App() {
                     )}
                   >
                     {m.role === "user" ? (
-                      <User className="size-4" />
+                      <User aria-hidden className="size-4" />
                     ) : (
-                      <Bot className="size-4" />
+                      <Bot aria-hidden className="size-4" />
                     )}
                   </span>
                   <div
@@ -390,7 +405,7 @@ export default function App() {
                     {m.trace && (
                       <div className="mb-2 border border-border bg-card px-3 py-2 text-left">
                         <p className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
-                          <Wrench className="size-3.5" /> Tool calls
+                          <Wrench aria-hidden className="size-3.5" /> Tool calls
                         </p>
                         <ul className="pt-1">
                           {m.trace.map((t) => (
@@ -398,7 +413,10 @@ export default function App() {
                               key={t}
                               className="flex items-start gap-2 py-0.5 text-xs text-muted-foreground"
                             >
-                              <CircleCheck className="mt-0.5 size-3.5 shrink-0" />{" "}
+                              <CircleCheck
+                                aria-hidden
+                                className="mt-0.5 size-3.5 shrink-0"
+                              />{" "}
                               {t}
                             </li>
                           ))}
@@ -418,7 +436,7 @@ export default function App() {
                     {m.code && (
                       <div className="mt-2 border border-border bg-muted text-left">
                         <p className="flex items-center gap-2 border-b border-border px-3 py-1.5 text-xs text-muted-foreground">
-                          <Code2 className="size-3.5" /> Code
+                          <Code2 aria-hidden className="size-3.5" /> Code
                         </p>
                         <pre className="overflow-x-auto px-3 py-2 text-xs leading-5">
                           <code>{m.code}</code>
@@ -432,12 +450,14 @@ export default function App() {
           </div>
           {showJump && (
             <Button
+              type="button"
               size="icon"
               onClick={scrollToBottom}
               aria-label="Scroll to bottom"
+              title="Scroll to bottom"
               className="absolute bottom-3 left-1/2 z-10 size-11 -translate-x-1/2 rounded-none shadow-md"
             >
-              <ArrowDown className="size-4" />
+              <ArrowDown aria-hidden />
             </Button>
           )}
         </div>
@@ -460,13 +480,15 @@ export default function App() {
                 className="max-h-32 min-h-11 w-full resize-none bg-transparent px-2 py-2 text-sm outline-none placeholder:text-muted-foreground"
               />
               <Button
+                type="button"
                 size="icon"
                 className="size-11 shrink-0 rounded-none"
                 onClick={send}
                 disabled={!draft.trim()}
                 aria-label="Send message"
+                title="Send message"
               >
-                <SendHorizontal className="size-4" />
+                <SendHorizontal aria-hidden />
               </Button>
             </div>
             <p className="pt-2 text-center text-xs text-muted-foreground">
