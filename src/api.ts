@@ -220,12 +220,12 @@ export const api = {
     return {
       files: [
         {
-          path: "/home/hatch/workspace/AGENTS.md",
+          path: "/home/demo/workspace/AGENTS.md",
           name: "AGENTS.md",
           scope: "project",
         },
         {
-          path: "/home/hatch/.pi/agent/AGENTS.md",
+          path: "/home/demo/.pi/agent/AGENTS.md",
           name: "AGENTS.md",
           scope: "global",
         },
@@ -356,7 +356,7 @@ export const api = {
         {
           name: "yuzu-main",
           sessionId: "demo-peer-1",
-          cwd: "/home/hatch/workspace",
+          cwd: "/home/demo/workspace",
           model: "opencode-go/demo-model",
           startedAt: new Date(Date.now() - 3_600_000).toISOString(),
           statusMessage: "online (mock peer)",

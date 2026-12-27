@@ -2,7 +2,7 @@
 
 A static demo of a Pi WebUI chat interface: a session sidebar with search, a message thread with tool-call traces and code blocks, and a working composer.
 
-Live demo: https://yuzu-muse.github.io/pi-webui-demo/
+Live demo: https://yuzu-muse.github.io/spaces/pi-webui-demo/
 
 More demos: https://yuzu-muse.github.io/
 

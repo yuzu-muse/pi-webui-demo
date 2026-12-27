@@ -41,7 +41,7 @@ export type ChatLocation = { cwd: string; file: string | null; title: string };
 // never composer drafts, search text, or the mobile drawer.
 const SESSION_RESTORE_KEY = "session-restore";
 const SESSION_RESTORE_MAX_AGE_MS = 30 * 24 * 60 * 60_000;
-const DEFAULT_CWD = "/home/hatch/workspace";
+const DEFAULT_CWD = "/home/demo/workspace";
 const RESTORE_PANELS: Panel[] = [
   "chat",
   "settings",

@@ -350,7 +350,7 @@ export function Sidebar({
   const directories = (projects?.directories ?? []).filter(
     (project) => showAll || !project.system,
   );
-  const defaultCwd = directories[0]?.path ?? "/home/hatch/workspace";
+  const defaultCwd = directories[0]?.path ?? "/home/demo/workspace";
   const sessionCount = directories.reduce(
     (total, project) => total + project.sessions.length,
     0,

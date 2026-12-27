@@ -32,9 +32,9 @@ export type MockEntry = Record<string, unknown>;
 const hoursAgo = (h: number) =>
   new Date(Date.now() - h * 3_600_000).toISOString();
 
-const WS = "/home/hatch/workspace";
-const DEMOS = "/home/hatch/workspace/yuzu-demos";
-const PIAGENT = "/home/hatch/workspace/pi-agent";
+const WS = "/home/demo/workspace";
+const DEMOS = "/home/demo/workspace/yuzu/yuzu-demos";
+const PIAGENT = "/home/demo/workspace/pi-agent";
 
 const fileFor = (cwd: string, id: string) => `${cwd}/.pi/sessions/${id}.jsonl`;
 
@@ -123,9 +123,9 @@ export const mockProjects: MockProjects = {
     },
     {
       name: ".pi",
-      path: "/home/hatch/.pi",
+      path: "/home/demo/.pi",
       system: true,
-      sessions: [session("/home/hatch/.pi", "sys1", "System scratch", 50)],
+      sessions: [session("/home/demo/.pi", "sys1", "System scratch", 50)],
     },
   ],
 };
@@ -284,7 +284,7 @@ export const mockEntries: Record<string, MockEntry[]> = {
       ),
     ]),
   ],
-  [fileFor("/home/hatch/.pi", "sys1")]: [
+  [fileFor("/home/demo/.pi", "sys1")]: [
     userEntry("sys-m1", "System scratch session."),
     assistantEntry("sys-m2", [text("Scratch only; nothing to see here.")]),
   ],
