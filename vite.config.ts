@@ -5,7 +5,7 @@ import { defineConfig } from "vite";
 
 // https://vite.dev/config/
 export default defineConfig({
-  base: "/spaces/pi-webui-demo/",
+  base: "/spaces/pi-webui/",
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
