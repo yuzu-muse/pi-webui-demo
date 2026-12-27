@@ -171,6 +171,10 @@ export const api = {
     return { ok: true, sessionFile: file };
   },
 
+  // Mock seam: run-control and session mutations below (stopRun, steer,
+  // followUp, fork, compact, revert, export, switchSession) are canned
+  // ok responses with no effect; export returns a fake outputPath.
+  // Only sendPrompt (local canned reply) and newSession do visible work.
   async stopRun(_args: { cwd: string }): Promise<Ok> {
     return { ok: true };
   },
