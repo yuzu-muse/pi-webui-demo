@@ -1,4 +1,5 @@
-import * as React from "react";
+// Copied from the shadcn ui-sdk-lyra registry golden (card); sharp corners kept.
+import type * as React from "react";
 import { cn } from "cn";
 
 function Card({
@@ -37,7 +38,7 @@ function CardTitle({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="card-title"
       className={cn(
-        "font-heading text-sm font-medium group-data-[size=sm]/card:text-sm",
+        "cn-font-heading text-sm font-medium group-data-[size=sm]/card:text-sm",
         className,
       )}
       {...props}
