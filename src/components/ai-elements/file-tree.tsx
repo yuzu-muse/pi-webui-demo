@@ -103,7 +103,7 @@ export function FileTree({
   onSelect: (path: string) => void;
 }) {
   return (
-    <div className="flex flex-col">
+    <div className="flex flex-col px-1">
       {fileTree(paths).map((node) => (
         <Node
           key={node.path}

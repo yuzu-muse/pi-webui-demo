@@ -98,12 +98,12 @@ export function SearchView({
               ))}
             </div>
           ) : hits.length > 0 ? (
-            <ItemGroup className="gap-0 divide-y divide-border">
+            <ItemGroup className="gap-0 divide-y divide-border px-1">
               {hits.map((session) => (
                 <Item
                   key={session.file}
                   size="sm"
-                  className="min-h-14 cursor-pointer text-left hover:bg-accent hover:text-accent-foreground"
+                  className="min-h-14 cursor-pointer px-2.5 text-left hover:bg-accent hover:text-accent-foreground"
                   render={
                     <button
                       type="button"
